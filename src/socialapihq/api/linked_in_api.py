@@ -26,7 +26,9 @@ from socialapihq.models.item_linked_in_profile import ItemLinkedInProfile
 from socialapihq.models.item_linked_in_transcript import ItemLinkedInTranscript
 from socialapihq.models.list_linked_in_ad import ListLinkedInAd
 from socialapihq.models.list_linked_in_comment import ListLinkedInComment
+from socialapihq.models.list_linked_in_company_match import ListLinkedInCompanyMatch
 from socialapihq.models.list_linked_in_job import ListLinkedInJob
+from socialapihq.models.list_linked_in_location import ListLinkedInLocation
 from socialapihq.models.list_linked_in_post import ListLinkedInPost
 from socialapihq.models.list_linked_in_profile import ListLinkedInProfile
 
@@ -1333,6 +1335,7 @@ class LinkedInApi:
         self,
         handle: Annotated[Optional[StrictStr], Field(description="The company's name in its page's link (`microsoft`); a showcase page's too.")] = None,
         url: Annotated[Optional[StrictStr], Field(description="Its page's link, instead of `handle`.")] = None,
+        company_id: Annotated[Optional[StrictStr], Field(description="The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1350,12 +1353,14 @@ class LinkedInApi:
     ) -> ListLinkedInJob:
         """A company's open jobs, 10 a page.
 
-        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
+        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), or, by its `companyId` from `/v1/linkedin/search/companies`, its own: each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
 
         :param handle: The company's name in its page's link (`microsoft`); a showcase page's too.
         :type handle: str
         :param url: Its page's link, instead of `handle`.
         :type url: str
+        :param company_id: The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.
+        :type company_id: str
         :param cursor: `nextCursor` of the previous page.
         :type cursor: str
         :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
@@ -1385,6 +1390,7 @@ class LinkedInApi:
         _param = self._linkedin_company_jobs_serialize(
             handle=handle,
             url=url,
+            company_id=company_id,
             cursor=cursor,
             max_age=max_age,
             _request_auth=_request_auth,
@@ -1414,6 +1420,7 @@ class LinkedInApi:
         self,
         handle: Annotated[Optional[StrictStr], Field(description="The company's name in its page's link (`microsoft`); a showcase page's too.")] = None,
         url: Annotated[Optional[StrictStr], Field(description="Its page's link, instead of `handle`.")] = None,
+        company_id: Annotated[Optional[StrictStr], Field(description="The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1431,12 +1438,14 @@ class LinkedInApi:
     ) -> ApiResponse[ListLinkedInJob]:
         """A company's open jobs, 10 a page.
 
-        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
+        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), or, by its `companyId` from `/v1/linkedin/search/companies`, its own: each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
 
         :param handle: The company's name in its page's link (`microsoft`); a showcase page's too.
         :type handle: str
         :param url: Its page's link, instead of `handle`.
         :type url: str
+        :param company_id: The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.
+        :type company_id: str
         :param cursor: `nextCursor` of the previous page.
         :type cursor: str
         :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
@@ -1466,6 +1475,7 @@ class LinkedInApi:
         _param = self._linkedin_company_jobs_serialize(
             handle=handle,
             url=url,
+            company_id=company_id,
             cursor=cursor,
             max_age=max_age,
             _request_auth=_request_auth,
@@ -1495,6 +1505,7 @@ class LinkedInApi:
         self,
         handle: Annotated[Optional[StrictStr], Field(description="The company's name in its page's link (`microsoft`); a showcase page's too.")] = None,
         url: Annotated[Optional[StrictStr], Field(description="Its page's link, instead of `handle`.")] = None,
+        company_id: Annotated[Optional[StrictStr], Field(description="The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1512,12 +1523,14 @@ class LinkedInApi:
     ) -> RESTResponseType:
         """A company's open jobs, 10 a page.
 
-        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
+        The jobs its page's \"See jobs\" lists (its own and its subsidiaries'), or, by its `companyId` from `/v1/linkedin/search/companies`, its own: each with its title, location, the day it was posted and LinkedIn's notes on it; up to 1,000. 1 credit a page.
 
         :param handle: The company's name in its page's link (`microsoft`); a showcase page's too.
         :type handle: str
         :param url: Its page's link, instead of `handle`.
         :type url: str
+        :param company_id: The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.
+        :type company_id: str
         :param cursor: `nextCursor` of the previous page.
         :type cursor: str
         :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
@@ -1547,6 +1560,7 @@ class LinkedInApi:
         _param = self._linkedin_company_jobs_serialize(
             handle=handle,
             url=url,
+            company_id=company_id,
             cursor=cursor,
             max_age=max_age,
             _request_auth=_request_auth,
@@ -1571,6 +1585,7 @@ class LinkedInApi:
         self,
         handle,
         url,
+        company_id,
         cursor,
         max_age,
         _request_auth,
@@ -1602,6 +1617,10 @@ class LinkedInApi:
         if url is not None:
             
             _query_params.append(('url', url))
+            
+        if company_id is not None:
+            
+            _query_params.append(('companyId', company_id))
             
         if cursor is not None:
             
@@ -4090,10 +4109,297 @@ class LinkedInApi:
 
 
     @validate_call
+    def linkedin_search_companies(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListLinkedInCompanyMatch:
+        """Companies matching a name, with their ids.
+
+        The companies LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/company/jobs` takes as `companyId`, and its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_companies_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInCompanyMatch",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def linkedin_search_companies_with_http_info(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListLinkedInCompanyMatch]:
+        """Companies matching a name, with their ids.
+
+        The companies LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/company/jobs` takes as `companyId`, and its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_companies_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInCompanyMatch",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def linkedin_search_companies_without_preload_content(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Companies matching a name, with their ids.
+
+        The companies LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/company/jobs` takes as `companyId`, and its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_companies_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInCompanyMatch",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _linkedin_search_companies_serialize(
+        self,
+        query,
+        max_age,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if query is not None:
+            
+            _query_params.append(('query', query))
+            
+        if max_age is not None:
+            
+            _query_params.append(('maxAge', max_age))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'apiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/linkedin/search/companies',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def linkedin_search_jobs(
         self,
         query: Annotated[Optional[StrictStr], Field(description="What to search for: a title, skills, a company.")] = None,
         location: Annotated[Optional[StrictStr], Field(description="Where: a city, a region or a country, as written (`Berlin, Germany`).")] = None,
+        location_id: Annotated[Optional[StrictStr], Field(description="Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.")] = None,
         posted: Annotated[Optional[StrictStr], Field(description="`day`, `week` or `month`: posted that recently.")] = None,
         type: Annotated[Optional[StrictStr], Field(description="Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.")] = None,
         experience: Annotated[Optional[StrictStr], Field(description="Comma-separated: `internship`, `entry`, `associate`, `mid-senior`, `director`, `executive`.")] = None,
@@ -4116,12 +4422,14 @@ class LinkedInApi:
     ) -> ListLinkedInJob:
         """Job postings for a search, 10 a page.
 
-        LinkedIn's job search by words and a place, posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
+        LinkedIn's job search by words and a place (as written, or by its `locationId` from `/v1/linkedin/search/locations`), posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
 
         :param query: What to search for: a title, skills, a company.
         :type query: str
         :param location: Where: a city, a region or a country, as written (`Berlin, Germany`).
         :type location: str
+        :param location_id: Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.
+        :type location_id: str
         :param posted: `day`, `week` or `month`: posted that recently.
         :type posted: str
         :param type: Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.
@@ -4161,6 +4469,7 @@ class LinkedInApi:
         _param = self._linkedin_search_jobs_serialize(
             query=query,
             location=location,
+            location_id=location_id,
             posted=posted,
             type=type,
             experience=experience,
@@ -4195,6 +4504,7 @@ class LinkedInApi:
         self,
         query: Annotated[Optional[StrictStr], Field(description="What to search for: a title, skills, a company.")] = None,
         location: Annotated[Optional[StrictStr], Field(description="Where: a city, a region or a country, as written (`Berlin, Germany`).")] = None,
+        location_id: Annotated[Optional[StrictStr], Field(description="Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.")] = None,
         posted: Annotated[Optional[StrictStr], Field(description="`day`, `week` or `month`: posted that recently.")] = None,
         type: Annotated[Optional[StrictStr], Field(description="Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.")] = None,
         experience: Annotated[Optional[StrictStr], Field(description="Comma-separated: `internship`, `entry`, `associate`, `mid-senior`, `director`, `executive`.")] = None,
@@ -4217,12 +4527,14 @@ class LinkedInApi:
     ) -> ApiResponse[ListLinkedInJob]:
         """Job postings for a search, 10 a page.
 
-        LinkedIn's job search by words and a place, posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
+        LinkedIn's job search by words and a place (as written, or by its `locationId` from `/v1/linkedin/search/locations`), posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
 
         :param query: What to search for: a title, skills, a company.
         :type query: str
         :param location: Where: a city, a region or a country, as written (`Berlin, Germany`).
         :type location: str
+        :param location_id: Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.
+        :type location_id: str
         :param posted: `day`, `week` or `month`: posted that recently.
         :type posted: str
         :param type: Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.
@@ -4262,6 +4574,7 @@ class LinkedInApi:
         _param = self._linkedin_search_jobs_serialize(
             query=query,
             location=location,
+            location_id=location_id,
             posted=posted,
             type=type,
             experience=experience,
@@ -4296,6 +4609,7 @@ class LinkedInApi:
         self,
         query: Annotated[Optional[StrictStr], Field(description="What to search for: a title, skills, a company.")] = None,
         location: Annotated[Optional[StrictStr], Field(description="Where: a city, a region or a country, as written (`Berlin, Germany`).")] = None,
+        location_id: Annotated[Optional[StrictStr], Field(description="Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.")] = None,
         posted: Annotated[Optional[StrictStr], Field(description="`day`, `week` or `month`: posted that recently.")] = None,
         type: Annotated[Optional[StrictStr], Field(description="Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.")] = None,
         experience: Annotated[Optional[StrictStr], Field(description="Comma-separated: `internship`, `entry`, `associate`, `mid-senior`, `director`, `executive`.")] = None,
@@ -4318,12 +4632,14 @@ class LinkedInApi:
     ) -> RESTResponseType:
         """Job postings for a search, 10 a page.
 
-        LinkedIn's job search by words and a place, posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
+        LinkedIn's job search by words and a place (as written, or by its `locationId` from `/v1/linkedin/search/locations`), posted within a `day`, `week` or `month`, by contract `type`, `experience` and `workplace`: each job with its company, location, the day it was posted, its pay where given and LinkedIn's notes on it; up to 1,000. 1 credit a page, cached 2 minutes.
 
         :param query: What to search for: a title, skills, a company.
         :type query: str
         :param location: Where: a city, a region or a country, as written (`Berlin, Germany`).
         :type location: str
+        :param location_id: Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.
+        :type location_id: str
         :param posted: `day`, `week` or `month`: posted that recently.
         :type posted: str
         :param type: Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.
@@ -4363,6 +4679,7 @@ class LinkedInApi:
         _param = self._linkedin_search_jobs_serialize(
             query=query,
             location=location,
+            location_id=location_id,
             posted=posted,
             type=type,
             experience=experience,
@@ -4392,6 +4709,7 @@ class LinkedInApi:
         self,
         query,
         location,
+        location_id,
         posted,
         type,
         experience,
@@ -4428,6 +4746,10 @@ class LinkedInApi:
         if location is not None:
             
             _query_params.append(('location', location))
+            
+        if location_id is not None:
+            
+            _query_params.append(('locationId', location_id))
             
         if posted is not None:
             
@@ -4479,6 +4801,292 @@ class LinkedInApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v1/linkedin/search/jobs',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def linkedin_search_locations(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListLinkedInLocation:
+        """Places matching a name, with their ids.
+
+        The cities, regions, metropolitan areas and countries LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/search/jobs` takes as `locationId`, and its full name (`Berlin, Berlin, Germany`), so the place meant is told from others of its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_locations_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInLocation",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def linkedin_search_locations_with_http_info(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListLinkedInLocation]:
+        """Places matching a name, with their ids.
+
+        The cities, regions, metropolitan areas and countries LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/search/jobs` takes as `locationId`, and its full name (`Berlin, Berlin, Germany`), so the place meant is told from others of its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_locations_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInLocation",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def linkedin_search_locations_without_preload_content(
+        self,
+        query: Annotated[Optional[StrictStr], Field(description="The words to match, as a search box takes them (`berlin`, `microsoft`).")] = None,
+        max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Places matching a name, with their ids.
+
+        The cities, regions, metropolitan areas and countries LinkedIn's job search suggests for a name, the best match first, at most 10: each with its id, which `/v1/linkedin/search/jobs` takes as `locationId`, and its full name (`Berlin, Berlin, Germany`), so the place meant is told from others of its name. An empty list when none matches. 1 credit, cached a day.
+
+        :param query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+        :type query: str
+        :param max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        :type max_age: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._linkedin_search_locations_serialize(
+            query=query,
+            max_age=max_age,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListLinkedInLocation",
+            '4XX': "ErrorBody",
+            '5XX': "ErrorBody",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _linkedin_search_locations_serialize(
+        self,
+        query,
+        max_age,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if query is not None:
+            
+            _query_params.append(('query', query))
+            
+        if max_age is not None:
+            
+            _query_params.append(('maxAge', max_age))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'apiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v1/linkedin/search/locations',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -243,7 +243,9 @@ The generated classes (`TikTokApi`, `InstagramApi`…) are exported too. Their `
 | `linkedin.profile()` | A member's public profile with its followers |
 | `linkedin.profile_articles()` | A member's articles |
 | `linkedin.profile_posts()` | A member's latest posts |
+| `linkedin.search_companies()` | Companies matching a name |
 | `linkedin.search_jobs()` | Job postings for a search |
+| `linkedin.search_locations()` | Places matching a name |
 | `linkedin.search_users()` | Members with a first and last name |
 
 ### Pinterest

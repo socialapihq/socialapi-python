@@ -124,7 +124,9 @@ from socialapihq.models import (
     ListKickProfile,
     ListLinkedInAd,
     ListLinkedInComment,
+    ListLinkedInCompanyMatch,
     ListLinkedInJob,
+    ListLinkedInLocation,
     ListLinkedInPost,
     ListLinkedInProfile,
     ListPinterestBoard,
@@ -1441,7 +1443,7 @@ class LinkedInEndpoints:
         """
         return _call(self._api.linkedin_company, _request_timeout=self._timeout, handle=handle, url=url, max_age=max_age)
 
-    def company_jobs(self, *, handle: Optional[str] = None, url: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInJob:
+    def company_jobs(self, *, handle: Optional[str] = None, url: Optional[str] = None, company_id: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInJob:
         """A company's open jobs, 10 a page.
         
         ``GET /v1/linkedin/company/jobs``
@@ -1449,10 +1451,11 @@ class LinkedInEndpoints:
         Args:
             handle: The company's name in its page's link (`microsoft`); a showcase page's too.
             url: Its page's link, instead of `handle`.
+            company_id: The company by its id (`1035`), as `/v1/linkedin/search/companies` gives it, instead of `handle`: its own jobs alone, with no page to read first.
             cursor: `nextCursor` of the previous page.
             max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
         """
-        return _call(self._api.linkedin_company_jobs, _request_timeout=self._timeout, handle=handle, url=url, cursor=cursor, max_age=max_age)
+        return _call(self._api.linkedin_company_jobs, _request_timeout=self._timeout, handle=handle, url=url, company_id=company_id, cursor=cursor, max_age=max_age)
 
     def company_posts(self, *, handle: Optional[str] = None, url: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInPost:
         """A company's posts, newest first.
@@ -1551,7 +1554,18 @@ class LinkedInEndpoints:
         """
         return _call(self._api.linkedin_profile_posts, _request_timeout=self._timeout, handle=handle, url=url, max_age=max_age)
 
-    def search_jobs(self, *, query: Optional[str] = None, location: Optional[str] = None, posted: Optional[str] = None, type: Optional[str] = None, experience: Optional[str] = None, workplace: Optional[str] = None, sort: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInJob:
+    def search_companies(self, *, query: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInCompanyMatch:
+        """Companies matching a name, with their ids.
+        
+        ``GET /v1/linkedin/search/companies``
+        
+        Args:
+            query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+            max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        """
+        return _call(self._api.linkedin_search_companies, _request_timeout=self._timeout, query=query, max_age=max_age)
+
+    def search_jobs(self, *, query: Optional[str] = None, location: Optional[str] = None, location_id: Optional[str] = None, posted: Optional[str] = None, type: Optional[str] = None, experience: Optional[str] = None, workplace: Optional[str] = None, sort: Optional[str] = None, cursor: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInJob:
         """Job postings for a search, 10 a page.
         
         ``GET /v1/linkedin/search/jobs``
@@ -1559,6 +1573,7 @@ class LinkedInEndpoints:
         Args:
             query: What to search for: a title, skills, a company.
             location: Where: a city, a region or a country, as written (`Berlin, Germany`).
+            location_id: Where, by a place's id from `/v1/linkedin/search/locations` (`106967730`, Berlin, Germany), instead of `location`: the place meant, where a name is several places'.
             posted: `day`, `week` or `month`: posted that recently.
             type: Comma-separated: `full-time`, `part-time`, `contract`, `temporary`, `internship`, `volunteer`, `other`.
             experience: Comma-separated: `internship`, `entry`, `associate`, `mid-senior`, `director`, `executive`.
@@ -1567,7 +1582,18 @@ class LinkedInEndpoints:
             cursor: `nextCursor` of the previous page.
             max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
         """
-        return _call(self._api.linkedin_search_jobs, _request_timeout=self._timeout, query=query, location=location, posted=posted, type=type, experience=experience, workplace=workplace, sort=sort, cursor=cursor, max_age=max_age)
+        return _call(self._api.linkedin_search_jobs, _request_timeout=self._timeout, query=query, location=location, location_id=location_id, posted=posted, type=type, experience=experience, workplace=workplace, sort=sort, cursor=cursor, max_age=max_age)
+
+    def search_locations(self, *, query: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInLocation:
+        """Places matching a name, with their ids.
+        
+        ``GET /v1/linkedin/search/locations``
+        
+        Args:
+            query: The words to match, as a search box takes them (`berlin`, `microsoft`).
+            max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
+        """
+        return _call(self._api.linkedin_search_locations, _request_timeout=self._timeout, query=query, max_age=max_age)
 
     def search_users(self, *, first_name: Optional[str] = None, last_name: Optional[str] = None, max_age: Optional[int] = None) -> ListLinkedInProfile:
         """Members with a first and last name, up to 50.

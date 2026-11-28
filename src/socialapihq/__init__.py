@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.6"
+__version__ = "0.1.7"
 
 # Define package exports
 __all__ = [
@@ -200,11 +200,13 @@ __all__ = [
     "LinkedInCommentAllOfExt",
     "LinkedInCompany",
     "LinkedInCompanyAllOfExt",
+    "LinkedInCompanyMatch",
     "LinkedInCue",
     "LinkedInEntityRef",
     "LinkedInEntry",
     "LinkedInJob",
     "LinkedInLinkPreview",
+    "LinkedInLocation",
     "LinkedInOrgKind",
     "LinkedInPost",
     "LinkedInPostAllOfExt",
@@ -241,7 +243,9 @@ __all__ = [
     "ListKickProfile",
     "ListLinkedInAd",
     "ListLinkedInComment",
+    "ListLinkedInCompanyMatch",
     "ListLinkedInJob",
+    "ListLinkedInLocation",
     "ListLinkedInPost",
     "ListLinkedInProfile",
     "ListPinterestBoard",
@@ -593,11 +597,13 @@ from socialapihq.models.linked_in_comment import LinkedInComment as LinkedInComm
 from socialapihq.models.linked_in_comment_all_of_ext import LinkedInCommentAllOfExt as LinkedInCommentAllOfExt
 from socialapihq.models.linked_in_company import LinkedInCompany as LinkedInCompany
 from socialapihq.models.linked_in_company_all_of_ext import LinkedInCompanyAllOfExt as LinkedInCompanyAllOfExt
+from socialapihq.models.linked_in_company_match import LinkedInCompanyMatch as LinkedInCompanyMatch
 from socialapihq.models.linked_in_cue import LinkedInCue as LinkedInCue
 from socialapihq.models.linked_in_entity_ref import LinkedInEntityRef as LinkedInEntityRef
 from socialapihq.models.linked_in_entry import LinkedInEntry as LinkedInEntry
 from socialapihq.models.linked_in_job import LinkedInJob as LinkedInJob
 from socialapihq.models.linked_in_link_preview import LinkedInLinkPreview as LinkedInLinkPreview
+from socialapihq.models.linked_in_location import LinkedInLocation as LinkedInLocation
 from socialapihq.models.linked_in_org_kind import LinkedInOrgKind as LinkedInOrgKind
 from socialapihq.models.linked_in_post import LinkedInPost as LinkedInPost
 from socialapihq.models.linked_in_post_all_of_ext import LinkedInPostAllOfExt as LinkedInPostAllOfExt
@@ -634,7 +640,9 @@ from socialapihq.models.list_kick_post import ListKickPost as ListKickPost
 from socialapihq.models.list_kick_profile import ListKickProfile as ListKickProfile
 from socialapihq.models.list_linked_in_ad import ListLinkedInAd as ListLinkedInAd
 from socialapihq.models.list_linked_in_comment import ListLinkedInComment as ListLinkedInComment
+from socialapihq.models.list_linked_in_company_match import ListLinkedInCompanyMatch as ListLinkedInCompanyMatch
 from socialapihq.models.list_linked_in_job import ListLinkedInJob as ListLinkedInJob
+from socialapihq.models.list_linked_in_location import ListLinkedInLocation as ListLinkedInLocation
 from socialapihq.models.list_linked_in_post import ListLinkedInPost as ListLinkedInPost
 from socialapihq.models.list_linked_in_profile import ListLinkedInProfile as ListLinkedInProfile
 from socialapihq.models.list_pinterest_board import ListPinterestBoard as ListPinterestBoard

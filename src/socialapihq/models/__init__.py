@@ -171,11 +171,13 @@ from socialapihq.models.linked_in_comment import LinkedInComment
 from socialapihq.models.linked_in_comment_all_of_ext import LinkedInCommentAllOfExt
 from socialapihq.models.linked_in_company import LinkedInCompany
 from socialapihq.models.linked_in_company_all_of_ext import LinkedInCompanyAllOfExt
+from socialapihq.models.linked_in_company_match import LinkedInCompanyMatch
 from socialapihq.models.linked_in_cue import LinkedInCue
 from socialapihq.models.linked_in_entity_ref import LinkedInEntityRef
 from socialapihq.models.linked_in_entry import LinkedInEntry
 from socialapihq.models.linked_in_job import LinkedInJob
 from socialapihq.models.linked_in_link_preview import LinkedInLinkPreview
+from socialapihq.models.linked_in_location import LinkedInLocation
 from socialapihq.models.linked_in_org_kind import LinkedInOrgKind
 from socialapihq.models.linked_in_post import LinkedInPost
 from socialapihq.models.linked_in_post_all_of_ext import LinkedInPostAllOfExt
@@ -212,7 +214,9 @@ from socialapihq.models.list_kick_post import ListKickPost
 from socialapihq.models.list_kick_profile import ListKickProfile
 from socialapihq.models.list_linked_in_ad import ListLinkedInAd
 from socialapihq.models.list_linked_in_comment import ListLinkedInComment
+from socialapihq.models.list_linked_in_company_match import ListLinkedInCompanyMatch
 from socialapihq.models.list_linked_in_job import ListLinkedInJob
+from socialapihq.models.list_linked_in_location import ListLinkedInLocation
 from socialapihq.models.list_linked_in_post import ListLinkedInPost
 from socialapihq.models.list_linked_in_profile import ListLinkedInProfile
 from socialapihq.models.list_pinterest_board import ListPinterestBoard
