@@ -49,7 +49,7 @@ class RedditApi:
     @validate_call
     def reddit_post(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -69,7 +69,7 @@ class RedditApi:
 
         Title, text, author, community, score, upvote ratio, comments, flair, media (its video, gallery or image), the post it crossposts and its link. 1 credit.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str
@@ -126,7 +126,7 @@ class RedditApi:
     @validate_call
     def reddit_post_with_http_info(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -146,7 +146,7 @@ class RedditApi:
 
         Title, text, author, community, score, upvote ratio, comments, flair, media (its video, gallery or image), the post it crossposts and its link. 1 credit.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str
@@ -203,7 +203,7 @@ class RedditApi:
     @validate_call
     def reddit_post_without_preload_content(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -223,7 +223,7 @@ class RedditApi:
 
         Title, text, author, community, score, upvote ratio, comments, flair, media (its video, gallery or image), the post it crossposts and its link. 1 credit.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str
@@ -655,7 +655,7 @@ class RedditApi:
     @validate_call
     def reddit_post_comments(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link, or its share link.")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id, instead of `url`.")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="`best` (the default), `top`, `new`, `old`, `controversial` or `qa`.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
@@ -677,7 +677,7 @@ class RedditApi:
 
         About 25 top-level comments a first page (10 a next), each with its replies a few levels deep, `parentId` naming the comment answered; sorted `best`, `top`, `new`, `old`, `controversial` or `qa`. 5 credits a page.
 
-        :param url: The post's link.
+        :param url: The post's link, or its share link.
         :type url: str
         :param id: The post's id, instead of `url`.
         :type id: str
@@ -740,7 +740,7 @@ class RedditApi:
     @validate_call
     def reddit_post_comments_with_http_info(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link, or its share link.")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id, instead of `url`.")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="`best` (the default), `top`, `new`, `old`, `controversial` or `qa`.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
@@ -762,7 +762,7 @@ class RedditApi:
 
         About 25 top-level comments a first page (10 a next), each with its replies a few levels deep, `parentId` naming the comment answered; sorted `best`, `top`, `new`, `old`, `controversial` or `qa`. 5 credits a page.
 
-        :param url: The post's link.
+        :param url: The post's link, or its share link.
         :type url: str
         :param id: The post's id, instead of `url`.
         :type id: str
@@ -825,7 +825,7 @@ class RedditApi:
     @validate_call
     def reddit_post_comments_without_preload_content(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link, or its share link.")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id, instead of `url`.")] = None,
         sort: Annotated[Optional[StrictStr], Field(description="`best` (the default), `top`, `new`, `old`, `controversial` or `qa`.")] = None,
         cursor: Annotated[Optional[StrictStr], Field(description="`nextCursor` of the previous page.")] = None,
@@ -847,7 +847,7 @@ class RedditApi:
 
         About 25 top-level comments a first page (10 a next), each with its replies a few levels deep, `parentId` naming the comment answered; sorted `best`, `top`, `new`, `old`, `controversial` or `qa`. 5 credits a page.
 
-        :param url: The post's link.
+        :param url: The post's link, or its share link.
         :type url: str
         :param id: The post's id, instead of `url`.
         :type id: str
@@ -992,7 +992,7 @@ class RedditApi:
     @validate_call
     def reddit_post_transcript(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1012,7 +1012,7 @@ class RedditApi:
 
         Reddit's own caption track, as timed lines and as plain text, for videos Reddit captioned. 10 credits.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str
@@ -1069,7 +1069,7 @@ class RedditApi:
     @validate_call
     def reddit_post_transcript_with_http_info(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1089,7 +1089,7 @@ class RedditApi:
 
         Reddit's own caption track, as timed lines and as plain text, for videos Reddit captioned. 10 credits.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str
@@ -1146,7 +1146,7 @@ class RedditApi:
     @validate_call
     def reddit_post_transcript_without_preload_content(
         self,
-        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.")] = None,
+        url: Annotated[Optional[StrictStr], Field(description="The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).")] = None,
         id: Annotated[Optional[StrictStr], Field(description="The post's id (`1y4hcb5`), instead of `url`.")] = None,
         max_age: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.")] = None,
         _request_timeout: Union[
@@ -1166,7 +1166,7 @@ class RedditApi:
 
         Reddit's own caption track, as timed lines and as plain text, for videos Reddit captioned. 10 credits.
 
-        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+        :param url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
         :type url: str
         :param id: The post's id (`1y4hcb5`), instead of `url`.
         :type id: str

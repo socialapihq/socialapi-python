@@ -1859,7 +1859,7 @@ class RedditEndpoints:
         ``GET /v1/reddit/post``
         
         Args:
-            url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+            url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
             id: The post's id (`1y4hcb5`), instead of `url`.
             max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
         """
@@ -1883,7 +1883,7 @@ class RedditEndpoints:
         ``GET /v1/reddit/post/comments``
         
         Args:
-            url: The post's link.
+            url: The post's link, or its share link.
             id: The post's id, instead of `url`.
             sort: `best` (the default), `top`, `new`, `old`, `controversial` or `qa`.
             cursor: `nextCursor` of the previous page.
@@ -1897,7 +1897,7 @@ class RedditEndpoints:
         ``GET /v1/reddit/post/transcript``
         
         Args:
-            url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), or a `redd.it` one.
+            url: The post's link (`https://www.reddit.com/r/AskReddit/comments/1y4hcb5/…`), a `redd.it` one, or a share link (`https://www.reddit.com/r/AskReddit/s/…`).
             id: The post's id (`1y4hcb5`), instead of `url`.
             max_age: How old a cached answer may be, in seconds; 0 always fetches. Default and most: the endpoint's cache lifetime.
         """
