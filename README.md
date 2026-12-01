@@ -213,7 +213,7 @@ The generated classes (`TikTokApi`, `InstagramApi`…) are exported too. Their `
 | `kick.category_clips()` | A category's clips |
 | `kick.category_lives()` | A category's live broadcasts |
 | `kick.live()` | Whether a channel is live |
-| `kick.post()` | One video or clip with its views and a link to play it |
+| `kick.post()` | One video or clip with its details and a link to play it |
 | `kick.post_comments()` | A video's chat replay |
 | `kick.post_transcript()` | A video's or clip's captions as text |
 | `kick.profile()` | A channel with its follower count and links |

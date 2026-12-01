@@ -1397,9 +1397,9 @@ class KickApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ItemKickPost:
-        """One video or clip with its views and a link to play it.
+        """One video or clip with its details and a link to play it.
 
-        A video's title, length, views, category, language and playlist; a clip's title, views, likes, who cut it, the video it is from and where, and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -1474,9 +1474,9 @@ class KickApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ItemKickPost]:
-        """One video or clip with its views and a link to play it.
+        """One video or clip with its details and a link to play it.
 
-        A video's title, length, views, category, language and playlist; a clip's title, views, likes, who cut it, the video it is from and where, and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -1551,9 +1551,9 @@ class KickApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """One video or clip with its views and a link to play it.
+        """One video or clip with its details and a link to play it.
 
-        A video's title, length, views, category, language and playlist; a clip's title, views, likes, who cut it, the video it is from and where, and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -3033,7 +3033,7 @@ class KickApi:
     ) -> ListKickPost:
         """A channel's videos, every one it keeps.
 
-        Its past broadcasts, newest first, with their views, length, category, language and a link to play each (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
+        Its past broadcasts, newest first, with their views, length, category, language and cover; `post` gives a video's link to play it (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str
@@ -3110,7 +3110,7 @@ class KickApi:
     ) -> ApiResponse[ListKickPost]:
         """A channel's videos, every one it keeps.
 
-        Its past broadcasts, newest first, with their views, length, category, language and a link to play each (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
+        Its past broadcasts, newest first, with their views, length, category, language and cover; `post` gives a video's link to play it (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str
@@ -3187,7 +3187,7 @@ class KickApi:
     ) -> RESTResponseType:
         """A channel's videos, every one it keeps.
 
-        Its past broadcasts, newest first, with their views, length, category, language and a link to play each (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
+        Its past broadcasts, newest first, with their views, length, category, language and cover; `post` gives a video's link to play it (an HLS playlist). Kick keeps a channel's broadcasts about 30 days; they come in one page. 1 credit.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str

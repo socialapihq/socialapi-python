@@ -1237,7 +1237,7 @@ class KickEndpoints:
         return _call(self._api.kick_live, _request_timeout=self._timeout, handle=handle, url=url, max_age=max_age)
 
     def post(self, *, url: Optional[str] = None, id: Optional[str] = None, max_age: Optional[int] = None) -> ItemKickPost:
-        """One video or clip with its views and a link to play it.
+        """One video or clip with its details and a link to play it.
         
         ``GET /v1/kick/post``
         
