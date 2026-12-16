@@ -1399,7 +1399,7 @@ class KickApi:
     ) -> ItemKickPost:
         """One video or clip with its details and a link to play it.
 
-        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, who cut it, the video it is from and where, and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -1476,7 +1476,7 @@ class KickApi:
     ) -> ApiResponse[ItemKickPost]:
         """One video or clip with its details and a link to play it.
 
-        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, who cut it, the video it is from and where, and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -1553,7 +1553,7 @@ class KickApi:
     ) -> RESTResponseType:
         """One video or clip with its details and a link to play it.
 
-        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, likes, who cut it and its file. 1 credit.
+        A video's title, length, category, language and playlist (its views are in its channel's list, `profile/posts`); a clip's title, views, who cut it, the video it is from and where, and its file. 1 credit.
 
         :param url: A video's link (`https://kick.com/xqc/videos/6060da49-…`) or a clip's (`https://kick.com/xqc/clips/clip_01M8…`, `https://kick.com/xqc?clip=…`).
         :type url: str
@@ -2682,7 +2682,7 @@ class KickApi:
     ) -> ListKickPost:
         """A channel's clips, 20 a page.
 
-        Most viewed or newest first, over the last day, week, month or all time, each with its views, likes, length, who cut it, the video it is from and its file. 1 credit a page.
+        Most viewed or newest first, over the last day, week, month or all time, each with its views, length, who cut it and its file. 1 credit a page.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str
@@ -2771,7 +2771,7 @@ class KickApi:
     ) -> ApiResponse[ListKickPost]:
         """A channel's clips, 20 a page.
 
-        Most viewed or newest first, over the last day, week, month or all time, each with its views, likes, length, who cut it, the video it is from and its file. 1 credit a page.
+        Most viewed or newest first, over the last day, week, month or all time, each with its views, length, who cut it and its file. 1 credit a page.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str
@@ -2860,7 +2860,7 @@ class KickApi:
     ) -> RESTResponseType:
         """A channel's clips, 20 a page.
 
-        Most viewed or newest first, over the last day, week, month or all time, each with its views, likes, length, who cut it, the video it is from and its file. 1 credit a page.
+        Most viewed or newest first, over the last day, week, month or all time, each with its views, length, who cut it and its file. 1 credit a page.
 
         :param handle: The channel's name in its link (`xqc`).
         :type handle: str
